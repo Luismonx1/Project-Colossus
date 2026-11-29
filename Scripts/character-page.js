@@ -202,4 +202,5 @@
             else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
         }
     });
+    document.dispatchEvent(new Event('colossus:ready'));
 })();

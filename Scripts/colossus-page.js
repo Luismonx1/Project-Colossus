@@ -35,6 +35,7 @@
     let completed = new Set();
     let spoilerMode = false;
     try {
+        spoilerMode = localStorage.getItem(spoilerKey) === 'on';
         const saved = JSON.parse(localStorage.getItem(progressKey) || '[]');
         if (Array.isArray(saved)) completed = new Set(saved.filter(value => Number.isInteger(value)));
         spoilerMode = localStorage.getItem(spoilerKey) === 'on';
@@ -203,6 +204,7 @@
     function refreshProgress() {
         if (!lightbox.hidden) closeGallery();
         try {
+            spoilerMode = localStorage.getItem(spoilerKey) === 'on';
             const saved = JSON.parse(localStorage.getItem(progressKey) || '[]');
             completed = new Set(Array.isArray(saved) ? saved.filter(value => Number.isInteger(value) && value >= 1 && value <= 16) : []);
             spoilerMode = localStorage.getItem(spoilerKey) === 'on';
@@ -248,4 +250,5 @@
             else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
         }
     });
+    document.dispatchEvent(new Event('colossus:ready'));
 })();

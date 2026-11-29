@@ -24,6 +24,7 @@
     let completed = new Set();
     let spoilerMode = false;
     try {
+        spoilerMode = localStorage.getItem(spoilerKey) === 'on';
         const saved = JSON.parse(localStorage.getItem(progressKey) || '[]');
         if (Array.isArray(saved)) completed = new Set(saved.filter(Number.isInteger));
         spoilerMode = localStorage.getItem(spoilerKey) === 'on';
@@ -143,4 +144,5 @@
     }
     window.addEventListener('pageshow', refreshProgress);
     window.addEventListener('storage', event => { if (!event.key || event.key === progressKey || event.key === spoilerKey) refreshProgress(); });
+    document.dispatchEvent(new Event('colossus:ready'));
 })();

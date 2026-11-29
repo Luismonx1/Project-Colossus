@@ -31,6 +31,7 @@
   });
   const coinName = point => 'Moeda' + (point.number ? ' ' + String(point.number).padStart(2, '0') : '') + ' · ' + point.coord;
   try {
+    spoilerMode = localStorage.getItem(spoilerKey) === 'on';
     const saved = JSON.parse(localStorage.getItem(key) || '[]');
     if (Array.isArray(saved)) completed = new Set(saved.filter(n => Number.isInteger(n) && n >= 1 && n <= 16));
     const savedCollectibles = JSON.parse(localStorage.getItem(collectibleKey) || '[]');
@@ -318,6 +319,7 @@
     searchOptions.replaceChildren();
     [...cards.map((card, i) => displayName(i + 1) + ' · Colosso ' + String(i + 1).padStart(2, '0')),
       ...places.map(place => place[0]),
+      ...collectibleMarkers.map(marker => marker.title),
       ...new Set([...cards.map(card => card.coord), ...places.map(place => place[1]), ...collectibles.map(item => item.coord)])
     ].forEach(value => {
       const option = document.createElement('option');
@@ -330,15 +332,17 @@
     const raw = get('map-search').value;
     const query = normalize(raw.split(' · ')[0]);
     if (!query) {
-      get('map-search-status').textContent = 'Digite o nome de um colosso, local ou quadrante.';
+      get('map-search-status').textContent = 'Digite um colosso, local, colecionável ou quadrante.';
       return;
     }
+    const numberedOption = raw.match(/ · Colosso (\d+)$/i);
     const colossusIndex = cards.findIndex((card, index) => {
       const name = normalize(card.name);
-      return name === query || name.startsWith(query) || query === 'colosso ' + (index + 1) || query === String(index + 1).padStart(2, '0');
+      return (numberedOption && Number(numberedOption[1]) === index + 1) || name === query || name.startsWith(query) || query === 'colosso ' + (index + 1) || query === String(index + 1).padStart(2, '0');
     });
     if (colossusIndex >= 0) {
       get('show-colossi').checked = true;
+      if (completed.has(colossusIndex + 1)) get('only-pending').checked = false;
       refresh();
       select(colossusIndex + 1);
       const position = markerPosition(markers[colossusIndex]);
@@ -354,6 +358,20 @@
       const position = markerPosition(placeMarkers[placeIndex]);
       focusPoint(position.x, position.y, placeMarkers[placeIndex]);
       get('map-search-status').textContent = places[placeIndex][0] + ' localizado em ' + places[placeIndex][1] + '.';
+      return;
+    }
+    const collectibleIndex = collectibleMarkers.findIndex(marker =>
+      normalize(marker.title.split(' · ')[0]).replace(/\b0+(\d)/g, '$1') === query.replace(/\b0+(\d)/g, '$1'));
+    if (collectibleIndex >= 0) {
+      const item = collectibles[collectibleIndex];
+      const marker = collectibleMarkers[collectibleIndex];
+      get('show-' + item.type).checked = true;
+      if (collected.has(collectibleId(item))) get('hide-completed-collectibles').checked = false;
+      refresh();
+      marker.click();
+      const position = markerPosition(marker);
+      focusPoint(position.x, position.y, marker);
+      get('map-search-status').textContent = marker.title + ' localizado. Consulte os detalhes para orientações e precisão do ponto.';
       return;
     }
     const coord = raw.trim().toUpperCase().replace(/\s+/g, '');
@@ -402,6 +420,7 @@
   }
   function refreshStoredState() {
     try {
+      spoilerMode = localStorage.getItem(spoilerKey) === 'on';
       const saved = JSON.parse(localStorage.getItem(key) || '[]');
       completed = new Set(Array.isArray(saved) ? saved.filter(n => Number.isInteger(n) && n >= 1 && n <= 16) : []);
       const savedItems = JSON.parse(localStorage.getItem(collectibleKey) || '[]');
@@ -417,4 +436,5 @@
   window.addEventListener('storage', event => {
     if (!event.key || [key, collectibleKey, spoilerKey].includes(event.key)) refreshStoredState();
   });
+    document.dispatchEvent(new Event('colossus:ready'));
 })();
