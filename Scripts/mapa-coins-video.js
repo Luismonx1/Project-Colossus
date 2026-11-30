@@ -110,9 +110,9 @@ const coinLocationHints = [
   'Logo após o portão da região sul, à direita. Acesso após 15 vitórias.',
   'No caminho à direita antes do salto com Agro, depois do mini templo.',
   'Na beirada à esquerda da parede de escalada, após o salto com Agro.',
-  'Posição aproximada: a localização exata deste ping ainda não foi confirmada. Siga o vídeo até a passagem subterrânea acessada por um buraco na arena final.',
-  'Posição aproximada: a localização exata deste ping ainda não foi confirmada. Siga o vídeo até a beirada externa da arena final, antes de voltar para a passagem interna.',
-  'Posição aproximada: a localização exata deste ping ainda não foi confirmada. Siga o vídeo até o fim da passagem atrás da estrutura central da arena final.'
+  'Posição aproximada: a localização exata deste ping ainda não foi confirmada. Na arena final, passe pelas paredes de proteção e desça pelo buraco indicado no vídeo. A moeda fica na passagem subterrânea.',
+  'Posição aproximada: a localização exata deste ping ainda não foi confirmada. Entre duas passagens subterrâneas da arena final, desvie à esquerda antes de entrar no próximo túnel. Contorne a beirada do penhasco até a plataforma com vegetação mostrada no vídeo.',
+  'Posição aproximada: a localização exata deste ping ainda não foi confirmada. Saia de baixo da estrutura central da arena final em direção ao penhasco. Desça até a pequena plataforma junto ao paredão mostrada no vídeo; a moeda fica nessa beirada, não dentro da estrutura.'
 ];
 
 window.colossusCoinGuide.forEach((entry, index) => {

@@ -67,6 +67,12 @@ Consultado o [guia Backlog Guides](https://www.youtube.com/watch?v=WdRcY9mQr_s),
 
 Portanto, F8 continua pendente de confirmação da posição exata. As descrições das moedas 77–79 agora informam isso antes da orientação do percurso, para não apresentar esses pings como localizações verificadas. Os links do guia original, as coordenadas e os IDs foram preservados.
 
+### Nova conferência de F8 — 30/11/2026
+
+Examinadas as nove capturas dos locais 73–75 do [Nabagois](https://78514.com/games/wander/wander_k71_79.html), correspondentes às moedas 77–79 do guia usado no projeto. Elas mostram, respectivamente, a passagem subterrânea acessada pelo buraco na arena, a plataforma com vegetação no desvio entre túneis e a pequena beirada do penhasco acessada por baixo da estrutura central. As dicas foram detalhadas para distinguir esses acessos, sobretudo a moeda 79, que não fica dentro da estrutura.
+
+Essas capturas são vistas de gameplay, sem marcador no mapa do jogo no momento da coleta. Portanto, não resolvem a divergência cartográfica já registrada. Coordenadas, IDs, progresso salvo e links em 40:30, 41:24 e 41:50 foram preservados. A posição exata dos três pings permanece **não confirmada**; não tratar a identificação do local como validação das coordenadas x/y.
+
 ## Base visual do mapa
 
 Images/Outros/MapaTerrasProibidas.webp (1673 × 940) foi criada por edição com IA da referência de santuários enviada pelo usuário, removendo símbolos e preservando o enquadramento. Não é uma textura oficial sem alterações: há reconstrução de terreno nas áreas cobertas pelos ícones. A interface informa o uso de IA e a precisão limitada às referências. Atribuição original preservada na imagem.
