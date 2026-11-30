@@ -25,4 +25,13 @@
 .blend-title{mix-blend-mode:difference}
 .expansion-content{max-width:1100px;margin:auto;padding:40px 5%}
 .expansion-track.reduced-motion{height:100svh}
-@media(max-width:600px){.expansion-title h2{font-size:84px}.expansion-eyebrow{font-size:9px;letter-spacing:.16em}.expansion-caption{font-size:9px;letter-spacing:.1em}}
+@media(max-width:600px){
+  .expansion-title{max-width:94%;will-change:transform,opacity}
+  .expansion-title h2{font-size:clamp(36px,10vw,60px);margin:10px 0;overflow-wrap:anywhere}
+  .expansion-eyebrow{font-size:9px;letter-spacing:.16em}
+  .expansion-instruction{font-size:11px}
+  .expansion-media{height:auto;aspect-ratio:16/9;box-shadow:0 12px 30px #0005}
+  .expansion-poster{object-position:center!important}
+  .expansion-art-disclosure{font-size:9px;padding:4px 6px;right:6px;bottom:6px;max-width:calc(100% - 12px)}
+  .expansion-caption{margin:0;padding:0 4%;box-sizing:border-box;font-size:9px;line-height:1.6;letter-spacing:.1em}
+}

@@ -20,10 +20,15 @@ export default function ScrollExpandMedia({ mediaSrc, bgImageSrc,
   title = '', date, scrollToExpand, caption, imagePosition = 'center center', textBlend = false, children }: ScrollExpandMediaProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const [viewport, setViewport] = useState({ width: 1280, height: 800 });
+  const [viewport, setViewport] = useState(() => ({ width: window.innerWidth, height: window.innerHeight }));
+  const mobile = viewport.width <= 600;
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end end'] });
   const [fullyExpanded, setFullyExpanded] = useState(false);
-  useMotionValueEvent(scrollYProgress, 'change', progress => setFullyExpanded(progress >= .999));
+  const [titleHidden, setTitleHidden] = useState(false);
+  useMotionValueEvent(scrollYProgress, 'change', progress => {
+    setFullyExpanded(progress >= .999);
+    setTitleHidden(progress >= .65);
+  });
   const width = useTransform(scrollYProgress, [0, 1], [Math.min(340, viewport.width * .78), Math.min(1280, viewport.width * .94)]);
   const height = useTransform(scrollYProgress, [0, 1], [Math.min(420, viewport.height * .58), viewport.height * .84]);
   const radius = useTransform(scrollYProgress, [0, 1], [20, 4]);
@@ -45,7 +50,7 @@ export default function ScrollExpandMedia({ mediaSrc, bgImageSrc,
           <img src={bgImageSrc} alt="" style={{ objectPosition: imagePosition }} />
         </motion.div>
         <a className="expansion-skip tw:absolute tw:right-6 tw:top-6 tw:z-30" href="#conteudo">Ir para a ficha ↓</a>
-        <motion.div className="expansion-media" style={{ width: reduced ? '94%' : width, height: reduced ? '70svh' : height, borderRadius: reduced ? 4 : radius }}>
+        <motion.div className="expansion-media" style={{ width: reduced ? '94%' : width, height: mobile ? 'auto' : reduced ? '70svh' : height, borderRadius: mobile ? 6 : reduced ? 4 : radius }}>
           <img className="expansion-poster" src={mediaSrc} alt={title} style={{ objectPosition: imagePosition }} />
           <div className="expansion-media-shade" />
           <motion.p className="expansion-art-disclosure"
@@ -55,7 +60,7 @@ export default function ScrollExpandMedia({ mediaSrc, bgImageSrc,
             Interpretação artística · imagem gerada por IA
           </motion.p>
         </motion.div>
-        <motion.div className={`expansion-title ${textBlend ? 'blend-title' : ''}`} style={{ x: reduced ? 0 : textX, opacity: reduced ? 1 : textOpacity }}>
+        <motion.div className={`expansion-title ${textBlend ? 'blend-title' : ''}`} aria-hidden={!reduced && titleHidden} style={{ x: reduced ? 0 : textX, opacity: reduced ? 1 : textOpacity, visibility: !reduced && titleHidden ? 'hidden' : 'visible' }}>
           {date && <p className="expansion-eyebrow">{date}</p>}
           <h2>{title}</h2>
           {scrollToExpand && !reduced && <p className="expansion-instruction">{scrollToExpand} <span aria-hidden="true">↓</span></p>}
