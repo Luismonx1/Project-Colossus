@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">Project Colossus</title>
+  <desc id="desc">Uma jornada pelas Terras Proibidas. Capa em verde escuro com ruínas geométricas e ornamento azul.</desc>
+  <defs>
+    <radialGradient id="light"><stop stop-color="#31453c"/><stop offset="1" stop-color="#101814"/></radialGradient>
+    <linearGradient id="line"><stop stop-color="#8b9771" stop-opacity="0"/><stop offset=".5" stop-color="#a6b297"/><stop offset="1" stop-color="#8b9771" stop-opacity="0"/></linearGradient>
+  </defs>
+  <path fill="url(#light)" d="M0 0h1200v360H0z"/>
+  <g fill="#6f7b65" opacity=".13">
+    <path d="M35 360V95h50v265zm70 0V70h35v290zm-85-275h140v15H20zm1020 275V70h35v290zm55 0V95h50v265zm-65-275h140v15h-140z"/>
+    <path d="M0 316h210v44H0zm990 0h210v44H990zM60 65h70v15H60zm1010 0h70v15h-70z"/>
+  </g>
+  <path d="M28 28h1144v304H28z" fill="none" stroke="#abb492" stroke-opacity=".25"/>
+  <g fill="none" stroke="#85d2dc" stroke-width="2">
+    <path d="m600 49 14 14-14 14-14-14zm-30 14h16m28 0h16m-30 14v14"/>
+    <path d="m577 78 9 9-9 9m46-18-9 9 9 9" opacity=".65"/>
+  </g>
+  <text x="600" y="139" text-anchor="middle" fill="#b8c5aa" font-family="Arial,sans-serif" font-size="12" letter-spacing="6">UM TRIBUTO ÀS TERRAS PROIBIDAS</text>
+  <text x="600" y="210" text-anchor="middle" fill="#ede8d7" font-family="Georgia,serif" font-size="62" letter-spacing="3">PROJECT COLOSSUS</text>
+  <path d="M260 239h680" stroke="url(#line)"/>
+  <text x="600" y="276" text-anchor="middle" fill="#aab8a5" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">EXPLORAÇÃO · MEMÓRIA · MISTÉRIO</text>
+</svg>
