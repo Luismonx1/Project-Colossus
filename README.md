@@ -7,7 +7,7 @@ Site sobre Shadow of the Colossus, com uma apresentação animada por rolagem na
 - `Pages/`, `Styles/`, `Scripts/`: páginas, estilos e JavaScript do site.
 - `Images/`, `Sounds/`: mídias utilizadas pelo site.
 - `Assets/`: recursos compilados.
-- `src/`, `components/`, `lib/`: código React e utilitários.
+- `src/`: código React, com componentes em `src/components/` e utilitários em `src/lib/`.
 - `tools/`: servidores locais, verificações e scripts de manutenção.
 - `references/`: capturas, fontes e modelos utilizados na produção das artes.
 - `references/models/`: modelos dos 16 colossos, preservados como referências para ajustes nas artes.
@@ -39,4 +39,4 @@ Os caminhos descritos em docs/ são relativos à raiz do projeto.
 
 As quatro fichas estão em Pages/Wander.html, Pages/Mono.html, Pages/Dormin.html e Pages/Emon.html. Personagens.css reúne a estrutura; PersonagensTemas.css contém as identidades visuais. O servidor local único é tools/serve.cjs.
 
-Os prompts junto das imagens e os arquivos de references/ são documentação de produção, não mídias órfãs. O histórico das auditorias fica em docs/PROJECT-REVIEW.md; a última checagem HTTP está em docs/external-links-audit.json.
+Os prompts junto das imagens e os arquivos de references/ são documentação de produção, não mídias órfãs. O histórico das auditorias fica em docs/PROJECT-REVIEW.md; a última checagem HTTP está em docs/audits/external-links.json.

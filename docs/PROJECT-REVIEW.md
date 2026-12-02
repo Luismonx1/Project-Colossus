@@ -19,7 +19,7 @@ Mantidos Colosso1.html a Colosso16.html e mapa.html para preservar URLs existent
 
 Auditorias locais sem erros e sem mídias órfãs em Images/Sounds. TypeScript e Vite compilam com sucesso. Vite emite avisos da dependência Framer Motion sobre diretivas use client ignoradas no bundle IIFE; a compilação termina normalmente.
 
-56 URLs externas verificadas: 42 responderam HTTP 200; 14 responderam HTTP 403. Nenhum HTTP 404. Os 403 impedem confirmar automaticamente a disponibilidade para uma pessoa no navegador; não comprovam que a página foi removida. Os endereços foram preservados e registrados em external-links-audit.json.
+56 URLs externas verificadas: 42 responderam HTTP 200; 14 responderam HTTP 403. Nenhum HTTP 404. Os 403 impedem confirmar automaticamente a disponibilidade para uma pessoa no navegador; não comprovam que a página foi removida. Os endereços foram preservados e registrados em audits/external-links.json.
 
 Esta revisão valida estrutura, referências e compilação; não certifica todos os estados visuais e interações em todos os navegadores.
 

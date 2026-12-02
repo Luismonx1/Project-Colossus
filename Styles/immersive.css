@@ -1,6 +1,5 @@
 @import "tailwindcss/theme.css" layer(theme) prefix(tw);
 @import "tailwindcss/utilities.css" layer(utilities) prefix(tw);
-@source "../components";
 @source "../src";
 /* No preflight: the original site keeps its own typography and layout. */
 .scroll-expansion-hero{background:#101612;color:#eee9db;--background:#101612;--foreground:#eee9db;--primary:#bec7ab;--border:#414a40}
@@ -9,7 +8,7 @@
 .expansion-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center;isolation:isolate}
 .expansion-background{position:absolute;inset:0;z-index:-1}
 .expansion-background img{width:100%;height:100%;object-fit:cover;filter:blur(6px) brightness(.5);transform:scale(1.04)}
-.expansion-media{position:relative;flex:none;overflow:hidden;background:#151c16;box-shadow:0 24px 100px #0009;border:1px solid #7f8b7055}
+.expansion-media{position:relative;flex:none;aspect-ratio:16/9;height:auto;max-width:149.333svh;overflow:hidden;background:#151c16;box-shadow:0 24px 100px #0009;border:1px solid #7f8b7055}
 .expansion-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .expansion-media-shade{position:absolute;inset:0;background:linear-gradient(0deg,#08100988,transparent 40%);pointer-events:none}
 .expansion-art-disclosure{position:absolute;right:clamp(8px,2vw,20px);bottom:clamp(8px,2vw,20px);max-width:calc(100% - 32px);margin:0;padding:7px 10px;border-radius:4px;background:#101612df;color:#eee9db;font:clamp(10px,1vw,12px)/1.5 Arial,sans-serif;text-align:right;pointer-events:none}

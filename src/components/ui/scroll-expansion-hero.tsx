@@ -30,7 +30,6 @@ export default function ScrollExpandMedia({ mediaSrc, bgImageSrc,
     setTitleHidden(progress >= .65);
   });
   const width = useTransform(scrollYProgress, [0, 1], [Math.min(340, viewport.width * .78), Math.min(1280, viewport.width * .94)]);
-  const height = useTransform(scrollYProgress, [0, 1], [Math.min(420, viewport.height * .58), viewport.height * .84]);
   const radius = useTransform(scrollYProgress, [0, 1], [20, 4]);
   const backgroundOpacity = useTransform(scrollYProgress, [0, .8], [.5, .08]);
   const textX = useTransform(scrollYProgress, [0, .85], [0, -viewport.width * .55]);
@@ -50,7 +49,7 @@ export default function ScrollExpandMedia({ mediaSrc, bgImageSrc,
           <img src={bgImageSrc} alt="" style={{ objectPosition: imagePosition }} />
         </motion.div>
         <a className="expansion-skip tw:absolute tw:right-6 tw:top-6 tw:z-30" href="#conteudo">Ir para a ficha ↓</a>
-        <motion.div className="expansion-media" style={{ width: reduced ? '94%' : width, height: mobile ? 'auto' : reduced ? '70svh' : height, borderRadius: mobile ? 6 : reduced ? 4 : radius }}>
+        <motion.div className="expansion-media" style={{ width: reduced ? '94%' : width, borderRadius: mobile ? 6 : reduced ? 4 : radius }}>
           <img className="expansion-poster" src={mediaSrc} alt={title} style={{ objectPosition: imagePosition }} />
           <div className="expansion-media-shade" />
           <motion.p className="expansion-art-disclosure"

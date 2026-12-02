@@ -4,14 +4,14 @@ O site estático incorpora uma aplicação React pequena, compilada com Vite, no
 
 ## Estrutura
 
-- components/ui/scroll-expansion-hero.tsx: componente reutilizável adaptado do exemplo fornecido.
+- src/components/ui/scroll-expansion-hero.tsx: componente reutilizável adaptado do exemplo fornecido.
 - src/colossus-hero.tsx: montagem configurável nas páginas dos colossos.
 - Styles/immersive.css: Tailwind v4 e estilos exclusivos da experiência.
 - components.json: configuração shadcn, com alias @/components/ui e TypeScript.
-- lib/utils.ts: utilitário cn para componentes shadcn.
+- src/lib/utils.ts: utilitário cn para componentes shadcn.
 - Assets/colossus-hero/: JS e CSS compilados, utilizados pelas 16 fichas.
 
-O projeto não tinha uma pasta de componentes. components/ui foi criada na raiz para manter os componentes reutilizáveis no caminho esperado pelos imports e pelo CLI shadcn. Styles/ permanece o diretório de estilos do projeto.
+O código React fica concentrado em src/. O alias @/ aponta para essa pasta tanto no TypeScript quanto no Vite, mantendo os imports e a configuração shadcn compatíveis. Styles/ permanece o diretório de estilos do projeto.
 
 ## Instalação e compilação
 
